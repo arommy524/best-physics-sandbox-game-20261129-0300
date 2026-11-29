@@ -1,0 +1,79 @@
+/* Tumbleyard — page and HUD styling. The canvas fills the window; the
+   toolbar, challenge panel and top bar float above it. */
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #10142a;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #f2ede0;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 14px;
+  background: linear-gradient(rgba(10, 14, 34, 0.85), rgba(10, 14, 34, 0.35));
+  pointer-events: none; z-index: 5;
+}
+#topbar .brand { font-weight: bold; font-size: 20px; letter-spacing: 2px; color: #ffd98a; }
+#topbar .tagline { font-size: 13px; color: rgba(255, 255, 255, 0.65); }
+#topbar .spacer { flex: 1; }
+#topbar .stars { font-size: 18px; color: #ffd23d; letter-spacing: 2px; }
+#topbar .count { font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+#topbar .mini {
+  pointer-events: auto; cursor: pointer;
+  background: rgba(255, 255, 255, 0.12); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 6px;
+  width: 30px; height: 30px; font-size: 14px;
+}
+#topbar .mini:hover { background: rgba(255, 255, 255, 0.25); }
+
+#challenges {
+  position: fixed; top: 52px; left: 12px; z-index: 5;
+  background: rgba(10, 14, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px;
+  padding: 10px 12px; width: 240px;
+  backdrop-filter: blur(2px);
+}
+.panel-title { font-size: 12px; letter-spacing: 2px; color: #ffd98a; margin-bottom: 8px; }
+.challenge { display: flex; gap: 8px; margin: 8px 0; align-items: flex-start; }
+.challenge .ch-star { font-size: 20px; color: #8a8a8a; line-height: 1.1; }
+.challenge.done .ch-star { color: #ffd23d; }
+.challenge .ch-name { font-weight: bold; font-size: 14px; }
+.challenge.done .ch-name { color: #ffd23d; }
+.challenge .ch-goal { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+.panel-foot { font-size: 12px; color: rgba(255, 255, 255, 0.55); margin-top: 8px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 6px; }
+
+#message {
+  position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
+  z-index: 6; padding: 8px 18px; border-radius: 20px;
+  background: rgba(20, 26, 54, 0.88); border: 1px solid rgba(255, 210, 61, 0.5);
+  color: #ffe9a8; font-size: 15px; font-weight: bold;
+  opacity: 0; transition: opacity 0.3s; pointer-events: none;
+  max-width: 80vw; text-align: center;
+}
+#message.show { opacity: 1; }
+
+#toolbar {
+  position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 6px; z-index: 5;
+  background: rgba(10, 14, 34, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 12px;
+  padding: 8px;
+}
+.tool {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  width: 62px; padding: 6px 2px 5px; cursor: pointer;
+  background: rgba(255, 255, 255, 0.07); color: #f2ede0;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 8px;
+}
+.tool:hover { background: rgba(255, 255, 255, 0.18); }
+.tool.active { background: #e8a33d; border-color: #ffd98a; color: #241a05; }
+.tool .ic { font-size: 19px; line-height: 1.1; }
+.tool .nm { font-size: 11px; font-weight: bold; }
+.tool .ky {
+  font-size: 10px; color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 3px; padding: 0 4px;
+}
+.tool.active .ky { color: #241a05; border-color: rgba(0, 0, 0, 0.35); }
